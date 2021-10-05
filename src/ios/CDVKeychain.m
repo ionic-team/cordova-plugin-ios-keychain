@@ -36,7 +36,8 @@
 
     NSString *key = [arguments objectAtIndex:0];
     NSString *touchIDMessage = [arguments objectAtIndex:1];
-
+    OSStatus status;
+      
     NSString *message = NSLocalizedString(@"Please Authenticate", nil);
     if(![touchIDMessage isEqual:[NSNull null]]) {
       message = NSLocalizedString(touchIDMessage, @"Prompt TouchID message");
@@ -47,15 +48,15 @@
     keychain.useAccessControl = YES;
     keychain.defaultAccessiblity = A0SimpleKeychainItemAccessibleWhenPasscodeSetThisDeviceOnly;
 
-    NSError *error;
-    NSString *value = [keychain stringForKey:key promptMessage:message error:&error];
+      NSString *value = [keychain stringForKey:key promptMessage:message withOSStatus:&status];
 
-    if (error) {
-        pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR messageAsDictionary:[error userInfo]];
-    } else {
-        pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsString:value];
-    }
-
+      
+      if (value == nil) {
+          pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR messageAsDictionary:@{@"code": [NSNumber numberWithInt:status]}];
+      } else {
+          pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsString:value];
+      }
+      
     [self.commandDelegate sendPluginResult:pluginResult callbackId:command.callbackId];
   }];
 }
@@ -75,7 +76,9 @@
     NSString* key = [arguments objectAtIndex:0];
     NSString* value = [arguments objectAtIndex:1];
     BOOL useTouchID = [[arguments objectAtIndex:2] boolValue];
-   
+
+      NSLog(@"SET %@ %@ %d", key ,value, useTouchID);
+
     A0SimpleKeychain *keychain = [A0SimpleKeychain keychain];
 
     if(useTouchID) {

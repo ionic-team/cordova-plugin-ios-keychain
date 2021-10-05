@@ -49,15 +49,15 @@
 }
 
 - (NSString *)stringForKey:(NSString *)key {
-    return [self stringForKey:key promptMessage:nil error: nil];
+    return [self stringForKey:key promptMessage:nil withOSStatus:nil];
 }
 
 - (NSData *)dataForKey:(NSString *)key {
-    return [self dataForKey:key promptMessage:nil];
+    return [self dataForKey:key promptMessage:nil withOSStatus: nil];
 }
 
-- (NSString *)stringForKey:(NSString *)key promptMessage:(NSString *)message error:(NSError**)err {
-    NSData *data = [self dataForKey:key promptMessage:message error:err];
+- (NSString *)stringForKey:(NSString *)key promptMessage:(NSString *)message withOSStatus:(OSStatus *)status {
+    NSData *data = [self dataForKey:key promptMessage:message withOSStatus:status];
     NSString *string = nil;
     if (data) {
         string = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
@@ -65,24 +65,21 @@
     return string;
 }
 
-- (NSData *)dataForKey:(NSString *)key promptMessage:(NSString *)message {
-    return [self dataForKey:key promptMessage:message error:nil];
+- (NSData *)dataForKey:(NSString *)key promptMessage:(NSString *)message withOSStatus:(OSStatus *)status {
+    return [self dataForKey:key promptMessage:message error:nil withOSStatus:status];
 }
 
-- (NSData *)dataForKey:(NSString *)key promptMessage:(NSString *)message error:(NSError**)err {
+- (NSData *)dataForKey:(NSString *)key promptMessage:(NSString *)message error:(NSError**)err withOSStatus:(OSStatus *)status {
     if (!key) {
         return nil;
     }
 
     NSDictionary *query = [self queryFetchOneByKey:key message:message];
     CFTypeRef data = nil;
-    OSStatus status = SecItemCopyMatching((__bridge CFDictionaryRef)query, &data);
-    if (status != errSecSuccess) {
+    *status = SecItemCopyMatching((__bridge CFDictionaryRef)query, &data);
+    if (*status != errSecSuccess) {
         if(err != nil) {
-            *err = [NSError errorWithDomain:A0ErrorDomain code:status userInfo:@{
-                NSLocalizedDescriptionKey : [self stringForSecStatus:status],
-                @"code" : [NSNumber numberWithInt:status]
-            }];
+            *err = [NSError errorWithDomain:A0ErrorDomain code:*status userInfo:@{NSLocalizedDescriptionKey : [self stringForSecStatus:*status]}];
         }
         return nil;
     }
