@@ -243,25 +243,28 @@ NS_ASSUME_NONNULL_BEGIN
  *  Fetches a NSString from the keychain
  *
  *  @param key the key of the value to fetch
+ *  @param status the OSStatus of the Keychain operation
  *
  *  @return the value or nil if an error occurs.
  */
-- (nullable NSString *)stringForKey:(NSString *)key;
+- (nullable NSString *)stringForKey:(NSString *)key withOSStatus:(nullable OSStatus *)status;
 
 /**
  *  Fetches a NSData from the keychain
  *
  *  @param key the key of the value to fetch
+ *  @param status the OSStatus of the Keychain operation
  *
  *  @return the value or nil if an error occurs.
  */
-- (nullable NSData *)dataForKey:(NSString *)key;
+- (nullable NSData *)dataForKey:(NSString *)key withOSStatus:(nullable OSStatus *)status;
 
 /**
  *  Fetches a NSString from the keychain
  *
  *  @param key     the key of the value to fetch
  *  @param message prompt message to display for TouchID/passcode prompt if neccesary
+ *  @param status the OSStatus of the Keychain operation
  *
  *  @return the value or nil if an error occurs.
  */
@@ -272,10 +275,11 @@ NS_ASSUME_NONNULL_BEGIN
  *
  *  @param key     the key of the value to fetch
  *  @param message prompt message to display for TouchID/passcode prompt if neccesary
+ *  @param status the OSStatus of the Keychain operation
  *
  *  @return the value or nil if an error occurs.
  */
-- (nullable NSData *)dataForKey:(NSString *)key promptMessage:(nullable NSString *)message;
+- (nullable NSData *)dataForKey:(NSString *)key promptMessage:(nullable NSString *)message withOSStatus:(nullable OSStatus *)status;
 
 /**
  *  Fetches a NSData from the keychain
@@ -284,10 +288,11 @@ NS_ASSUME_NONNULL_BEGIN
  *  @param message prompt message to display for TouchID/passcode prompt if neccesary
  *  @param err     Returns an error, if the item cannot be retrieved. F.e. item not found 
  *                 or user authentication failed in TouchId case.
+ *  @param status the OSStatus of the Keychain operation
  *
  *  @return the value or nil if an error occurs.
  */
-- (nullable NSData *)dataForKey:(NSString *)key promptMessage:(nullable NSString *)message error:(NSError **)err;
+- (nullable NSData *)dataForKey:(NSString *)key promptMessage:(nullable NSString *)message error:(NSError **)err withOSStatus:(nullable OSStatus *)status;
 
 /**
  *  Checks if a key has a value in the Keychain

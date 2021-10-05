@@ -51,10 +51,10 @@
     NSString *value = [keychain stringForKey:key promptMessage:message withOSStatus:&status];
 
       
-    if (value == nil) {
-        pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR messageAsDictionary:@{@"code": [NSNumber numberWithInt:status]}];
+    if (status == errSecSuccess) {
+        pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsString:value];
     } else {
-       pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsString:value];
+        pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR messageAsDictionary:@{@"code": [NSNumber numberWithInt:status]}];
     }
       
     [self.commandDelegate sendPluginResult:pluginResult callbackId:command.callbackId];

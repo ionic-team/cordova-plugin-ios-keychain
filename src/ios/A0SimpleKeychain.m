@@ -48,12 +48,12 @@
     return self;
 }
 
-- (NSString *)stringForKey:(NSString *)key {
-    return [self stringForKey:key promptMessage:nil withOSStatus:nil];
+- (NSString *)stringForKey:(NSString *)key withOSStatus:(OSStatus *)status {
+    return [self stringForKey:key promptMessage:nil withOSStatus: status];
 }
 
-- (NSData *)dataForKey:(NSString *)key {
-    return [self dataForKey:key promptMessage:nil withOSStatus: nil];
+- (NSData *)dataForKey:(NSString *)key withOSStatus:(OSStatus *)status {
+    return [self dataForKey:key promptMessage:nil withOSStatus: status];
 }
 
 - (NSString *)stringForKey:(NSString *)key promptMessage:(NSString *)message withOSStatus:(OSStatus *)status {
