@@ -48,14 +48,14 @@
     keychain.useAccessControl = YES;
     keychain.defaultAccessiblity = A0SimpleKeychainItemAccessibleWhenPasscodeSetThisDeviceOnly;
 
-      NSString *value = [keychain stringForKey:key promptMessage:message withOSStatus:&status];
+    NSString *value = [keychain stringForKey:key promptMessage:message withOSStatus:&status];
 
       
-      if (value == nil) {
-          pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR messageAsDictionary:@{@"code": [NSNumber numberWithInt:status]}];
-      } else {
-          pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsString:value];
-      }
+    if (value == nil) {
+        pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR messageAsDictionary:@{@"code": [NSNumber numberWithInt:status]}];
+    } else {
+       pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsString:value];
+    }
       
     [self.commandDelegate sendPluginResult:pluginResult callbackId:command.callbackId];
   }];
@@ -76,8 +76,6 @@
     NSString* key = [arguments objectAtIndex:0];
     NSString* value = [arguments objectAtIndex:1];
     BOOL useTouchID = [[arguments objectAtIndex:2] boolValue];
-
-      NSLog(@"SET %@ %@ %d", key ,value, useTouchID);
 
     A0SimpleKeychain *keychain = [A0SimpleKeychain keychain];
 
